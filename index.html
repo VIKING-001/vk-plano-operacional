@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VK Company — Plano Operacional 6 Meses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0B;
+  --bg2: #111113;
+  --bg3: #18181C;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --gold: #C9A24D;
+  --gold-dim: rgba(201,162,77,0.15);
+  --gold-border: rgba(201,162,77,0.35);
+  --white: #FFFFFF;
+  --gray: #888890;
+  --gray2: #BBBBCC;
+  --red: #E24B4A;
+  --red-bg: rgba(226,75,74,0.1);
+  --red-border: rgba(226,75,74,0.3);
+  --amber: #EF9F27;
+  --amber-bg: rgba(239,159,39,0.1);
+  --amber-border: rgba(239,159,39,0.3);
+  --green: #5DCAA5;
+  --green-bg: rgba(93,202,165,0.1);
+  --green-border: rgba(93,202,165,0.3);
+  --teal: #1D9E75;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.shell { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-mark {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  display: block;
+}
+.logo-sub {
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+
+.nav-section {
+  padding: 8px 24px 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 24px;
+  font-size: 13px;
+  color: var(--gray2);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+.nav-item.active {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  background: var(--gold-dim);
+}
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; flex-shrink: 0;
+}
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.viking-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+.viking-tag span { color: var(--gold); }
+
+.btn-export, .btn-import-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gray2);
+  width: 100%;
+  justify-content: center;
+}
+.btn-export:hover, .btn-import-label:hover {
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+#import-file { display: none; }
+
+/* MAIN */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 0;
+}
+
+/* TOPBAR */
+.topbar {
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+}
+.topbar-meta {
+  font-size: 12px;
+  color: var(--gray);
+}
+.progress-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+.progress-pill span { font-size: 12px; font-weight: 500; }
+.progress-pill .num { color: var(--gold); }
+.progress-pill .tot { color: var(--gray); }
+
+/* CONTENT */
+.content { padding: 40px; }
+
+/* SECTION */
+.section { display: none; }
+.section.active { display: block; }
+
+/* SECTION HEADER */
+.section-head { margin-bottom: 32px; }
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--gray2);
+  max-width: 560px;
+  line-height: 1.65;
+}
+
+/* STAT CARDS */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--white);
+}
+.stat-val.gold { color: var(--gold); }
+.stat-val.green { color: var(--green); }
+.stat-val.red { color: var(--red); }
+.stat-sub {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* PHASE TIMELINE */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.timeline-phase {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.timeline-phase:hover { border-color: var(--border2); }
+.timeline-phase.ph-1 { border-top: 3px solid var(--red); }
+.timeline-phase.ph-2 { border-top: 3px solid var(--amber); }
+.timeline-phase.ph-3 { border-top: 3px solid var(--green); }
+.ph-period { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
+.ph-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.ph-focus { font-size: 12px; color: var(--gray2); margin-bottom: 14px; }
+.ph-progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
+.ph-progress-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
+.ph-1 .ph-progress-fill { background: var(--red); }
+.ph-2 .ph-progress-fill { background: var(--amber); }
+.ph-3 .ph-progress-fill { background: var(--green); }
+.ph-stats { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray); }
+
+/* ACTIONS */
+.actions-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.actions-header h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); }
+.filter-tabs { display: flex; gap: 4px; }
+.ftab {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ftab:hover { color: var(--white); border-color: var(--border2); }
+.ftab.active { background: var(--gold-dim); border-color: var(--gold-border); color: var(--gold); }
+
+.action-block { margin-bottom: 12px; }
+.action-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 4px;
+}
+.action-row:hover { border-color: var(--border2); background: #1C1C22; }
+.action-row.done { border-color: var(--green-border); background: var(--green-bg); }
+.action-row.done .action-title { text-decoration: line-through; opacity: 0.5; }
+
+.check-box {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+  transition: all 0.15s;
+  font-size: 12px;
+}
+.action-row.done .check-box { background: var(--green); border-color: var(--green); color: var(--bg); }
+
+.action-content { flex: 1; }
+.action-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.action-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+.action-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.tag {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tag-fin { background: rgba(201,162,77,0.15); color: #C9A24D; }
+.tag-cli { background: rgba(93,202,165,0.15); color: #5DCAA5; }
+.tag-ops { background: rgba(175,169,236,0.15); color: #AFA9EC; }
+.tag-sys { background: rgba(240,153,123,0.15); color: #F0997B; }
+.tag-ph1 { background: var(--red-bg); color: var(--red); }
+.tag-ph2 { background: var(--amber-bg); color: var(--amber); }
+.tag-ph3 { background: var(--green-bg); color: var(--green); }
+
+.action-expand { overflow: hidden; max-height: 0; transition: max-height 0.3s ease; }
+.action-expand.open { max-height: 400px; }
+.expand-inner {
+  padding: 14px 20px 16px 56px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  margin-top: -4px;
+}
+.expand-inner p { font-size: 13px; color: var(--gray2); line-height: 1.65; margin-bottom: 10px; }
+.expand-inner ul { padding-left: 16px; }
+.expand-inner ul li { font-size: 13px; color: var(--gray2); margin-bottom: 6px; line-height: 1.5; }
+.expand-inner strong { color: var(--white); font-weight: 500; }
+
+/* ALERT BOX */
+.alert-box {
+  display: flex;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+.alert-box.warn { background: var(--amber-bg); border: 1px solid var(--amber-border); }
+.alert-box.danger { background: var(--red-bg); border: 1px solid var(--red-border); }
+.alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-text { font-size: 13px; color: var(--gray2); line-height: 1.6; }
+.alert-text strong { color: var(--white); font-weight: 500; }
+
+/* REVENUE TRACKER */
+.revenue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.rev-month {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.rev-month-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+.rev-input-wrap { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.rev-input-wrap span { font-size: 16px; font-weight: 500; color: var(--gray); }
+.rev-input {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  width: 100%;
+  outline: none;
+  transition: border 0.15s;
+}
+.rev-input:focus { border-color: var(--gold-border); }
+.rev-target-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.rev-target-label { font-size: 11px; color: var(--gray); flex-shrink: 0; }
+.rev-target-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--border2);
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--gold);
+  font-family: 'Syne', sans-serif;
+  width: 80px;
+  outline: none;
+}
+.rev-target-input:focus { border-bottom-color: var(--gold); }
+.rev-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.rev-bar-fill { height: 100%; border-radius: 2px; background: var(--gold); transition: width 0.4s; }
+.rev-bar-fill.over { background: var(--green); }
+.rev-pct { font-size: 11px; color: var(--gray); margin-top: 4px; }
+.rev-mrr-hint { font-size: 10px; color: var(--teal); margin-top: 3px; cursor: pointer; }
+.rev-mrr-hint:hover { text-decoration: underline; }
+
+/* CLIENTS TABLE */
+.table-wrap {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+td {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--gray2);
+  border-bottom: 1px solid var(--border);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.client-name { color: var(--white); font-weight: 500; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+.dot-active { background: var(--green); }
+.dot-risk { background: var(--amber); }
+.dot-churn { background: var(--red); }
+.price-cell { color: var(--gold); font-weight: 500; font-family: 'Syne', sans-serif; }
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--gray);
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-left: 4px;
+}
+.action-btn:hover { border-color: var(--border2); color: var(--white); }
+.action-btn.del:hover { border-color: var(--red-border); color: var(--red); }
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 16px;
+}
+.add-btn:hover { background: rgba(201,162,77,0.25); }
+
+/* CONTRACTS */
+.contract-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.contract-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.contract-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); }
+.contract-badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.badge-ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.badge-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge-none { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.contract-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.cf-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); margin-bottom: 3px; }
+.cf-val { font-size: 13px; color: var(--gray2); }
+.cf-val.highlight { color: var(--gold); font-weight: 500; }
+
+/* PIPELINE */
+.pipeline-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.pipe-col { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.pipe-col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.pipe-col-name { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray); }
+.pipe-count { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: var(--border); color: var(--gray2); }
+.pipe-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+.pipe-card-name { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.pipe-card-niche { font-size: 11px; color: var(--gray); margin-bottom: 6px; }
+.pipe-card-val { font-size: 12px; color: var(--gold); font-weight: 500; }
+.pipe-add { display: flex; gap: 6px; margin-top: 8px; }
+.pipe-add input {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--white);
+  outline: none;
+}
+.pipe-add input:focus { border-color: var(--border2); }
+.pipe-add button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--gray2);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+.pipe-add button:hover { border-color: var(--gold-border); color: var(--gold); }
+
+/* UPSELL */
+.upsell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.upsell-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; cursor: pointer; transition: all 0.2s; }
+.upsell-card:hover { border-color: var(--gold-border); }
+.upsell-card.selected { border-color: var(--gold); background: var(--gold-dim); }
+.upsell-name { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.upsell-price { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+.upsell-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+/* NOTES */
+.notes-area { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.notes-area textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--gray2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  resize: none;
+  min-height: 120px;
+}
+
+/* SEP */
+.sep { height: 1px; background: var(--border); margin: 32px 0; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section.active { animation: fadeIn 0.25s ease; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 28px 32px;
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(12px);
+  transition: transform 0.2s;
+}
+.modal-overlay.open .modal {
+  transform: translateY(0);
+}
+.modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.form-row { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+.form-input, .form-select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border 0.15s;
+  appearance: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--gold-border); }
+.form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888890' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.form-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.form-check-row input[type=checkbox] {
+  width: 18px; height: 18px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.form-check-label { font-size: 14px; color: var(--gray2); cursor: pointer; }
+.contract-fields-modal { padding: 16px; background: var(--bg3); border-radius: 8px; border: 1px solid var(--border); margin-bottom: 16px; }
+.contract-fields-modal .form-row { margin-bottom: 12px; }
+.contract-fields-modal .form-row:last-child { margin-bottom: 0; }
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+.btn-cancel {
+  padding: 9px 20px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--gray2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-cancel:hover { border-color: var(--border2); color: var(--white); }
+.btn-save {
+  padding: 9px 20px;
+  border-radius: 8px;
+  background: var(--gold);
+  border: none;
+  color: #0A0A0B;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Syne', sans-serif;
+}
+.btn-save:hover { background: #d4aa5a; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--bg3);
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--green);
+  z-index: 300;
+  transform: translateY(12px);
+  opacity: 0;
+  transition: all 0.25s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .content { padding: 20px; }
+  .topbar { padding: 14px 20px; }
+  .timeline { grid-template-columns: 1fr; }
+  .pipeline-cols { grid-template-columns: 1fr; }
+  .form-row-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo-area">
+    <span class="logo-mark">VK COMPANY</span>
+    <span class="logo-sub">Plano Operacional 2025</span>
+  </div>
+
+  <div class="nav">
+    <div class="nav-section">Visão Geral</div>
+    <a class="nav-item active" onclick="go('dashboard')">
+      <span class="nav-dot"></span> Dashboard
+    </a>
+    <a class="nav-item" onclick="go('fases')">
+      <span class="nav-dot"></span> Fases &amp; Ações
+      <span class="nav-badge" id="badge-acoes">15</span>
+    </a>
+
+    <div class="nav-section" style="margin-top:12px;">Financeiro</div>
+    <a class="nav-item" onclick="go('receita')">
+      <span class="nav-dot"></span> Receita Mensal
+    </a>
+    <a class="nav-item" onclick="go('upsell')">
+      <span class="nav-dot"></span> Upsell Calculator
+    </a>
+
+    <div class="nav-section" style="margin-top:12px;">Clientes</div>
+    <a class="nav-item" onclick="go('clientes')">
+      <span class="nav-dot"></span> Carteira Atual
+    </a>
+    <a class="nav-item" onclick="go('contratos')">
+      <span class="nav-dot"></span> Contratos
+    </a>
+    <a class="nav-item" onclick="go('pipeline')">
+      <span class="nav-dot"></span> Pipeline
+    </a>
+
+    <div class="nav-section" style="margin-top:12px;">Estratégia</div>
+    <a class="nav-item" onclick="go('notas')">
+      <span class="nav-dot"></span> Notas &amp; Decisões
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="viking-tag">— <span>VIKING</span></div>
+    <button class="btn-export" onclick="exportData()">⬇ Exportar dados</button>
+    <label class="btn-import-label">
+      ⬆ Importar dados
+      <input type="file" id="import-file" accept=".json" onchange="importData(event)">
+    </label>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-meta" id="topbar-mrr">MRR — · Meta Nov/25: R$50.000</div>
+    </div>
+    <div class="progress-pill">
+      <span class="num" id="pill-done">0</span>
+      <span class="tot">/ 15 ações</span>
+      <span style="font-size:12px;color:var(--gold);" id="pill-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ======== DASHBOARD ======== -->
+    <section class="section active" id="s-dashboard">
+      <div class="section-head">
+        <div class="section-eyebrow">Visão Geral</div>
+        <h1 class="section-title">Onde você está agora</h1>
+        <p class="section-desc">Central de comando. Cadastre seus clientes na seção Carteira para ver os números reais aqui.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">MRR Atual</div>
+          <div class="stat-val gold" id="dash-mrr">R$0</div>
+          <div class="stat-sub" id="dash-mrr-sub">0 clientes ativos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Meta Nov/25</div>
+          <div class="stat-val">R$50k</div>
+          <div class="stat-sub" id="dash-gap">Faltam R$50.000</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ações concluídas</div>
+          <div class="stat-val green" id="dash-acoes">0/15</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">% da meta</div>
+          <div class="stat-val" id="dash-pct">0%</div>
+          <div class="stat-sub">do MRR alvo de Nov/25</div>
+        </div>
+      </div>
+
+      <div class="alert-box warn">
+        <span class="alert-icon">⚡</span>
+        <div class="alert-text">
+          <strong>Diagnóstico raiz:</strong> a VK ainda opera como freelancer — você é o produto, o processo e o pipeline ao mesmo tempo. O plano resolve isso em 3 fases. Fase 1 é sobre parar de vazar. Faça isso antes de qualquer outra coisa.
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-phase ph-1" onclick="go('fases')">
+          <div class="ph-period">Jun — Jul 2025</div>
+          <div class="ph-name">Estabilizar o chão</div>
+          <div class="ph-focus">Contratos, preços, pipeline, reserva</div>
+          <div class="ph-progress-bar"><div class="ph-progress-fill" id="ph1-bar" style="width:0%"></div></div>
+          <div class="ph-stats"><span id="ph1-stat">0 / 5 feitos</span><span style="color:var(--red)">Urgente</span></div>
+        </div>
+        <div class="timeline-phase ph-2" onclick="go('fases')">
+          <div class="ph-period">Ago — Set 2025</div>
+          <div class="ph-name">Construir o sistema</div>
+          <div class="ph-focus">Documentar, delegar, validar</div>
+          <div class="ph-progress-bar"><div class="ph-progress-fill" id="ph2-bar" style="width:0%"></div></div>
+          <div class="ph-stats"><span id="ph2-stat">0 / 5 feitos</span><span style="color:var(--amber)">Fase 2</span></div>
+        </div>
+        <div class="timeline-phase ph-3" onclick="go('fases')">
+          <div class="ph-period">Out — Nov 2025</div>
+          <div class="ph-name">Escalar com controle</div>
+          <div class="ph-focus">Premium, LVII, infoprodutos</div>
+          <div class="ph-progress-bar"><div class="ph-progress-fill" id="ph3-bar" style="width:0%"></div></div>
+          <div class="ph-stats"><span id="ph3-stat">0 / 5 feitos</span><span style="color:var(--green)">Fase 3</span></div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="section-head">
+        <h2 class="section-title" style="font-size:20px;">Os 10 riscos que você identificou</h2>
+        <p class="section-desc">Cada risco tem uma ação direta no plano. Clique em Fases &amp; Ações para ver.</p>
+      </div>
+
+      <div class="actions-list">
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">1</div>
+          <div class="action-content"><div class="action-title">Gerenciando tudo sozinho sem delegar</div><div class="action-desc">→ Fase 2, Ação 3: contratar/testar primeiro freelancer</div></div>
+          <div class="tag tag-ops">Operacional</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">2</div>
+          <div class="action-content"><div class="action-title">Perder 3+ clientes sem pipeline</div><div class="action-desc">→ Fase 1, Ação 3: 10 prospects mapeados + 3 reuniões/semana</div></div>
+          <div class="tag tag-cli">Clientes</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">3</div>
+          <div class="action-content"><div class="action-title">Refazendo criativos sem cobrar</div><div class="action-desc">→ Fase 1, Ação 4: definir o que NÃO faz mais de graça</div></div>
+          <div class="tag tag-fin">Financeiro</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--amber-bg);border:1px solid var(--amber-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--amber);font-weight:700;">4</div>
+          <div class="action-content"><div class="action-title">Sem documentação de processos</div><div class="action-desc">→ Fase 2, Ação 1: onboarding documentado do zero ao mês 1</div></div>
+          <div class="tag tag-ops">Operacional</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">5</div>
+          <div class="action-content"><div class="action-title">Gastar com LVII/infoprodutos sem caixa</div><div class="action-desc">→ Fase 1, Ação 5: reserva R$3k–5k antes de qualquer investimento</div></div>
+          <div class="tag tag-fin">Financeiro</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--amber-bg);border:1px solid var(--amber-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--amber);font-weight:700;">6</div>
+          <div class="action-content"><div class="action-title">Não subir preço mesmo com resultado</div><div class="action-desc">→ Fase 1, Ação 2: reajustar pelo menos 2 clientes agora</div></div>
+          <div class="tag tag-fin">Financeiro</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">7</div>
+          <div class="action-content"><div class="action-title">Burnout — parar de prospectar</div><div class="action-desc">→ Fase 3, Ação 4: bloquear 1 dia/semana sem operacional</div></div>
+          <div class="tag tag-sys">Mental</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--amber-bg);border:1px solid var(--amber-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--amber);font-weight:700;">8</div>
+          <div class="action-content"><div class="action-title">Lançar sem validar demanda</div><div class="action-desc">→ Fase 2, Ação 5: pré-venda antes de produzir qualquer produto</div></div>
+          <div class="tag tag-fin">Financeiro</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">9</div>
+          <div class="action-content"><div class="action-title">Dependência de um cliente grande</div><div class="action-desc">→ Fase 1, Ação 3 + pipeline ativo constante reduz concentração</div></div>
+          <div class="tag tag-cli">Clientes</div>
+        </div>
+        <div class="action-row" style="cursor:default;">
+          <div style="width:22px;height:22px;border-radius:6px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--red);font-weight:700;">10</div>
+          <div class="action-content"><div class="action-title">Sem contrato ou garantia de retenção</div><div class="action-desc">→ Fase 1, Ação 1: contrato padrão para todos os clientes ativos</div></div>
+          <div class="tag tag-cli">Clientes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== FASES & AÇÕES ======== -->
+    <section class="section" id="s-fases">
+      <div class="section-head">
+        <div class="section-eyebrow">15 Ações em 3 Fases</div>
+        <h1 class="section-title">Execute. Marque. Avance.</h1>
+        <p class="section-desc">Cada ação foi construída a partir dos seus 10 riscos reais. Clique para expandir o script de execução.</p>
+      </div>
+
+      <div class="filter-tabs" style="margin-bottom:24px;">
+        <button class="ftab active" onclick="filterActions('all',this)">Todas</button>
+        <button class="ftab" onclick="filterActions('ph1',this)">Fase 1</button>
+        <button class="ftab" onclick="filterActions('ph2',this)">Fase 2</button>
+        <button class="ftab" onclick="filterActions('ph3',this)">Fase 3</button>
+        <button class="ftab" onclick="filterActions('pending',this)">Pendentes</button>
+      </div>
+
+      <div id="actions-container"></div>
+    </section>
+
+    <!-- ======== RECEITA ======== -->
+    <section class="section" id="s-receita">
+      <div class="section-head">
+        <div class="section-eyebrow">Tracker Financeiro</div>
+        <h1 class="section-title">Receita mês a mês</h1>
+        <p class="section-desc">Preencha sua receita real a cada mês. Clique na meta para editá-la. Use "Usar MRR" para puxar o valor calculado dos clientes ativos.</p>
+      </div>
+
+      <div class="revenue-grid" id="revenue-grid"></div>
+
+      <div class="alert-box warn">
+        <span class="alert-icon">📊</span>
+        <div class="alert-text">
+          <strong>Regra de ouro:</strong> se a receita do mês corrente for menor que 70% da meta, pare tudo e execute pelo menos 3 reuniões de prospecção naquela semana antes de qualquer outra tarefa.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== UPSELL ======== -->
+    <section class="section" id="s-upsell">
+      <div class="section-head">
+        <div class="section-eyebrow">Calculadora de Upsell</div>
+        <h1 class="section-title">Quanto você pode ganhar com quem já tem</h1>
+        <p class="section-desc">Selecione os pacotes que você pode oferecer. Escolha quantos clientes aceitariam. Veja o impacto na receita.</p>
+      </div>
+
+      <div class="upsell-grid" id="upsell-grid"></div>
+
+      <div style="background:var(--bg3);border:1px solid var(--gold-border);border-radius:12px;padding:20px 24px;margin-bottom:24px;">
+        <div class="stat-label">Receita adicional estimada / mês</div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin-top:8px;">
+          <div id="upsell-total" style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--gold);">R$0</div>
+          <div style="font-size:13px;color:var(--gray);">com <span id="upsell-clientes">1</span> cliente(s) por pacote</div>
+        </div>
+        <div style="margin-top:16px;">
+          <label style="font-size:12px;color:var(--gray);display:block;margin-bottom:6px;">Clientes que aceitariam por pacote</label>
+          <input type="range" min="1" max="5" value="1" id="upsell-slider" oninput="calcUpsell()" style="width:100%;max-width:300px;accent-color:var(--gold);">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== CLIENTES ======== -->
+    <section class="section" id="s-clientes">
+      <div class="section-head">
+        <div class="section-eyebrow">Carteira de Clientes</div>
+        <h1 class="section-title">Mapeamento atual</h1>
+        <p class="section-desc">Cadastre seus clientes reais. O MRR e o Dashboard são calculados automaticamente a partir daqui.</p>
+      </div>
+
+      <div class="alert-box danger">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-text">
+          <strong>Regra dos 30%:</strong> nenhum cliente pode representar mais de 30% da sua receita total. Se tiver, ele é um risco existencial. Prioridade máxima: diversificar antes que ele saia.
+        </div>
+      </div>
+
+      <button class="add-btn" onclick="openClientModal()">+ Novo Cliente</button>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Nicho</th>
+              <th>Ticket/mês</th>
+              <th>% do MRR</th>
+              <th>Status</th>
+              <th>Contrato</th>
+              <th>Risco</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="clients-table-body"></tbody>
+        </table>
+      </div>
+      <div id="clients-empty" style="display:none;text-align:center;padding:40px;color:var(--gray);font-size:14px;">
+        Nenhum cliente cadastrado ainda. Clique em "+ Novo Cliente" para começar.
+      </div>
+    </section>
+
+    <!-- ======== CONTRATOS ======== -->
+    <section class="section" id="s-contratos">
+      <div class="section-head">
+        <div class="section-eyebrow">Proteção Legal</div>
+        <h1 class="section-title">Status dos contratos</h1>
+        <p class="section-desc">Gerado automaticamente a partir dos dados de cada cliente. Edite o cliente para atualizar o status do contrato.</p>
+      </div>
+
+      <div class="alert-box danger">
+        <span class="alert-icon">🔴</span>
+        <div class="alert-text">
+          <strong>Cláusulas mínimas obrigatórias:</strong> retenção mínima de 3 meses, multa proporcional por rescisão antecipada, escopo de serviço detalhado (o que está e o que NÃO está incluído), máximo de 2 rodadas de revisão por criativo.
+        </div>
+      </div>
+
+      <div id="contracts-container"></div>
+      <div id="contracts-empty" style="display:none;text-align:center;padding:40px;color:var(--gray);font-size:14px;">
+        Nenhum cliente cadastrado. Cadastre clientes na seção Carteira para ver os contratos aqui.
+      </div>
+    </section>
+
+    <!-- ======== PIPELINE ======== -->
+    <section class="section" id="s-pipeline">
+      <div class="section-head">
+        <div class="section-eyebrow">Prospecção Ativa</div>
+        <h1 class="section-title">Pipeline de novos clientes</h1>
+        <p class="section-desc">Mínimo de 3 reuniões por semana. Pipeline vazio é a receita para burnout e dependência de clientes ruins.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label">Em contato</div><div class="stat-val" id="pipe-count-1">0</div></div>
+        <div class="stat-card"><div class="stat-label">Em negociação</div><div class="stat-val gold" id="pipe-count-2">0</div></div>
+        <div class="stat-card"><div class="stat-label">Fechados (mês)</div><div class="stat-val green" id="pipe-count-3">0</div></div>
+      </div>
+
+      <div class="pipeline-cols">
+        <div class="pipe-col">
+          <div class="pipe-col-header"><span class="pipe-col-name">Em contato</span><span class="pipe-count" id="pc1-count">0</span></div>
+          <div id="pipe-col-1"></div>
+          <div class="pipe-add"><input type="text" placeholder="Nome do prospect..." id="pipe-input-1"><button onclick="addProspect(1)">+</button></div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-header"><span class="pipe-col-name">Em negociação</span><span class="pipe-count" id="pc2-count">0</span></div>
+          <div id="pipe-col-2"></div>
+          <div class="pipe-add"><input type="text" placeholder="Nome do prospect..." id="pipe-input-2"><button onclick="addProspect(2)">+</button></div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-header"><span class="pipe-col-name">Fechados</span><span class="pipe-count" id="pc3-count">0</span></div>
+          <div id="pipe-col-3"></div>
+          <div class="pipe-add"><input type="text" placeholder="Nome do prospect..." id="pipe-input-3"><button onclick="addProspect(3)">+</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== NOTAS ======== -->
+    <section class="section" id="s-notas">
+      <div class="section-head">
+        <div class="section-eyebrow">Registro de Decisões</div>
+        <h1 class="section-title">Notas &amp; Decisões</h1>
+        <p class="section-desc">Documente as decisões importantes. O que você decidiu, por que, e qual foi o resultado.</p>
+      </div>
+
+      <div class="notes-area">
+        <div style="font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Semana atual</div>
+        <textarea id="notes-week" placeholder="O que você decidiu essa semana? O que travou? O que avançou?"></textarea>
+      </div>
+
+      <div class="notes-area">
+        <div style="font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;">Próximas ações prioritárias</div>
+        <textarea id="notes-next" placeholder="1. &#10;2. &#10;3."></textarea>
+      </div>
+
+      <div class="notes-area">
+        <div style="font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;">O que NÃO vou mais fazer</div>
+        <textarea id="notes-stop" placeholder="Liste aqui os hábitos, tarefas ou comportamentos que você está eliminando..."></textarea>
+      </div>
+    </section>
+
+  </div>
+</main>
+</div>
+
+<!-- ======== MODAL CLIENTE ======== -->
+<div class="modal-overlay" id="client-modal-overlay" onclick="closeClientModalOutside(event)">
+  <div class="modal" id="client-modal">
+    <div class="modal-title" id="modal-title">Novo Cliente</div>
+
+    <input type="hidden" id="modal-client-id">
+
+    <div class="form-row-2">
+      <div class="form-row" style="margin-bottom:0;">
+        <label class="form-label">Nome do cliente</label>
+        <input class="form-input" id="modal-name" placeholder="Ex: Moto União Honda" type="text">
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label class="form-label">Nicho / Segmento</label>
+        <input class="form-input" id="modal-niche" placeholder="Ex: Concessionária" type="text">
+      </div>
+    </div>
+
+    <div style="height:16px;"></div>
+
+    <div class="form-row-2">
+      <div class="form-row" style="margin-bottom:0;">
+        <label class="form-label">Ticket mensal (R$)</label>
+        <input class="form-input" id="modal-ticket" placeholder="0" type="number" min="0">
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label class="form-label">Status</label>
+        <select class="form-select" id="modal-status">
+          <option value="active">Ativo</option>
+          <option value="risk">Em risco</option>
+          <option value="churn">Churnou</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="height:16px;"></div>
+
+    <div class="form-row">
+      <label class="form-label">Nível de risco</label>
+      <select class="form-select" id="modal-risk">
+        <option value="Baixo">Baixo</option>
+        <option value="Médio">Médio</option>
+        <option value="Alto">Alto</option>
+      </select>
+    </div>
+
+    <div class="form-check-row">
+      <input type="checkbox" id="modal-contract-signed" onchange="toggleContractFields()">
+      <label class="form-check-label" for="modal-contract-signed">Contrato assinado</label>
+    </div>
+
+    <div class="contract-fields-modal" id="contract-fields-modal" style="display:none;">
+      <div class="form-row">
+        <label class="form-label">Retenção mínima</label>
+        <input class="form-input" id="modal-retencao" placeholder="Ex: 3 meses" type="text">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Multa rescisória</label>
+        <input class="form-input" id="modal-multa" placeholder="Ex: 1 mês de serviço" type="text">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Máx. revisões por criativo</label>
+        <input class="form-input" id="modal-revisoes" placeholder="Ex: 2" type="text">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Escopo do serviço</label>
+        <input class="form-input" id="modal-escopo" placeholder="Ex: Tráfego pago Meta + relatório" type="text">
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeClientModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveClient()">Salvar cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA LAYER — localStorage persistence
+// ============================================================
+const KEYS = {
+  clients: 'vk_clients',
+  actions: 'vk_actions',
+  pipeline: 'vk_pipeline',
+  revenue: 'vk_revenue',
+  targets: 'vk_targets',
+  notes: 'vk_notes',
+  upsells: 'vk_upsells',
+};
+
+function load(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v !== null ? JSON.parse(v) : fallback;
+  } catch { return fallback; }
+}
+function save(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+// ============================================================
+// STATIC DATA (actions, upsells)
+// ============================================================
+const ACTIONS = [
+  {id:0,phase:1,title:"Criar contrato padrão para todos os clientes ativos",desc:"Cláusula de retenção mínima de 3 meses + multa por rescisão antecipada. Protege contra o risco de perder 3 clientes de uma vez.",risk:"Retenção",riskClass:"tag-cli",script:"<p><strong>Como fazer agora:</strong></p><ul><li>Use um modelo de contrato de prestação de serviços de marketing digital (Google: 'contrato gestão de tráfego pago modelo').</li><li>Inclua: escopo detalhado, valor mensal, prazo mínimo de 3 meses, multa de 1 mês se sair antes, máximo 2 rodadas de revisão por criativo.</li><li>Envie via WhatsApp: <em>'[Nome], estou formalizando os contratos de todos os clientes. Mando o documento agora para você assinar digital — é rápido e protege os dois.'</em></li><li>Use DocuSign gratuito ou AssineOnline.com.br para assinatura digital.</li></ul>"},
+  {id:1,phase:1,title:"Auditar faturamento e subir preço em pelo menos 2 clientes",desc:"Você entrega mais do que cobrava quando assinou. Reposicionar agora é mais fácil do que tentar depois.",risk:"Financeiro",riskClass:"tag-fin",script:"<p><strong>Script de reajuste (WhatsApp):</strong></p><ul><li><em>'[Nome], ao longo dos últimos meses a gente entregou [resultado real]. Com o crescimento do trabalho, vou atualizar o investimento mensal para R$[novo valor] a partir do mês que vem. Continuo com o mesmo comprometimento — você topando?'</em></li><li>Não peça permissão — comunique. Dê 7 dias de antecedência.</li><li>Comece pelos clientes com mais resultado entregue e menor ticket atual.</li></ul>"},
+  {id:2,phase:1,title:"Criar planilha de pipeline com 10 prospects mapeados",desc:"3 reuniões de prospecção por semana é o mínimo. Pipeline vazio = burnout inevitável quando um cliente sai.",risk:"Pipeline",riskClass:"tag-cli",script:"<p><strong>Onde buscar os 10 primeiros:</strong></p><ul><li>Concessionárias de moto/carro na região (mesmo perfil da Moto União)</li><li>Clínicas odontológicas e estéticas em Goiás</li><li>Lojas de roupa e calçado (nicho LVII)</li><li>Use o Google Maps + Instagram para mapear. Critério: perfil ativo, anúncio ruim ou inexistente.</li><li>Abordagem: DM no Instagram ou WhatsApp direto com análise rápida do perfil deles.</li></ul>"},
+  {id:3,phase:1,title:"Definir o que você NÃO faz mais de graça",desc:"Lista clara: refazer criativo sem briefing assinado, reunião sem pauta, revisões além de 2 rodadas. Cobrar ou recusar.",risk:"Financeiro",riskClass:"tag-fin",script:"<p><strong>Lista mínima de 'não faço sem cobrar':</strong></p><ul><li>Mais de 2 rodadas de revisão de criativo por campanha</li><li>Reunião sem pauta enviada 24h antes</li><li>Relatório fora do ciclo mensal acordado</li><li>Criação de conteúdo orgânico (fora do escopo de tráfego)</li><li>Suporte via ligação fora de horário comercial</li></ul><p>Comunique isso no contrato e numa mensagem simples para os clientes atuais.</p>"},
+  {id:4,phase:1,title:"Construir reserva de R$3k–5k intocável",desc:"3 meses de custo fixo pessoal em conta separada. Isso é o que te impede de aceitar cliente ruim por desespero.",risk:"Caixa",riskClass:"tag-fin",script:"<p><strong>Como montar a reserva agora:</strong></p><ul><li>Abra uma conta separada (Nubank, Inter) só para reserva</li><li>Transfira no primeiro dia do mês antes de qualquer outro gasto</li><li>Meta inicial: R$1k/mês até chegar em R$3k</li><li>Regra: só usa em emergência real (aluguel, saúde). Não é dinheiro de investimento.</li></ul>"},
+  {id:5,phase:2,title:"Documentar o processo completo de onboarding",desc:"Do primeiro contato até o relatório do mês 1. Tem que existir fora da sua cabeça — em Notion, Google Docs, onde for.",risk:"Operacional",riskClass:"tag-ops",script:"<p><strong>Estrutura mínima do onboarding:</strong></p><ul><li>Dia 1: reunião de briefing (template de perguntas pronto)</li><li>Dia 2-3: acesso às contas (Ads Manager, BM, pixel)</li><li>Dia 4-7: auditoria e estrutura de campanha</li><li>Dia 8-14: criação e aprovação de criativos (máx 2 rodadas)</li><li>Dia 15: campanha no ar</li><li>Dia 30: primeiro relatório (template pronto)</li></ul><p>Documente em Notion com checklist. Cada etapa tem responsável e prazo.</p>"},
+  {id:6,phase:2,title:"Criar template de relatório mensal reaproveitável",desc:"Relatório que leva 3h hoje tem que levar 30min. Cada hora economizada aqui é hora de prospecção ou entrega premium.",risk:"Operacional",riskClass:"tag-ops",script:"<p><strong>Componentes do relatório padrão:</strong></p><ul><li>Resumo executivo (3 linhas: resultado, destaque, próximo mês)</li><li>Métricas principais: investimento, alcance, cliques, leads/vendas, CPL/CPA, ROAS</li><li>Print dos melhores anúncios do mês</li><li>1 insight estratégico + recomendação para o próximo mês</li></ul><p>Ferramentas: Google Slides template ou Canva template salvo. Preenche os dados, troca prints, envia.</p>"},
+  {id:7,phase:2,title:"Contratar ou testar pelo menos 1 freelancer",desc:"Designer, editor de vídeo, ou copywriter. Não para ser perfeito — para ver o que você consegue tirar do seu prato.",risk:"Delegação",riskClass:"tag-ops",script:"<p><strong>Como começar sem risco:</strong></p><ul><li>Teste com 1 projeto pequeno primeiro (R$100–R$300)</li><li>Plataformas: 99freelas, Workana, grupos de Facebook de freelancers</li><li>Comece com criativo de anúncio — é a tarefa mais repetitiva e delegável</li><li>Crie um briefing padrão com referências, cores, copy sugerida. Se o freelancer não consegue entregar com briefing bom, o problema é de habilidade, não de instrução.</li></ul>"},
+  {id:8,phase:2,title:"Lançar pacote de upsell para clientes atuais",desc:"R$500–R$1.500 adicional por cliente existente sem precisar prospectar ninguém novo.",risk:"Receita",riskClass:"tag-fin",script:"<p><strong>Pacotes mais fáceis de vender para quem já te paga:</strong></p><ul><li><strong>Produção de criativos:</strong> 4 peças/mês por R$600–R$800</li><li><strong>Relatório estratégico mensal:</strong> análise + plano de 90 dias por R$400</li><li><strong>Gestão de WhatsApp Business:</strong> automação + respostas por R$500</li></ul><p>Abordagem: <em>'[Nome], percebo que você tá perdendo leads por falta de criativo novo. Posso incluir 4 peças por mês por R$600 a mais. Quer testar 1 mês?'</em></p>"},
+  {id:9,phase:2,title:"Validar 1 infoproduto com pré-venda antes de produzir",desc:"Venda antes de criar. 10 pessoas pagando R$97 já valida. Só então inviste tempo em produção.",risk:"Financeiro",riskClass:"tag-fin",script:"<p><strong>Processo de pré-venda em 7 dias:</strong></p><ul><li>Dia 1-2: escreva a promessa do produto em 1 parágrafo</li><li>Dia 3: crie uma página simples (Hotmart, Eduzz) com preço de pré-venda (30% desconto)</li><li>Dia 4-7: envie para lista, grupos, stories — sem produzir nada ainda</li><li>Resultado: 10+ vendas = valida, produz. Menos de 5 = reformula a promessa ou muda o nicho.</li></ul>"},
+  {id:10,phase:3,title:"Fechar pelo menos 1 cliente premium acima de R$5k/mês",desc:"Use seus cases atuais. Nicho de maior ticket: concessionárias, clínicas, atacado.",risk:"Premium",riskClass:"tag-cli",script:"<p><strong>Como abordar cliente premium:</strong></p><ul><li>Prepare um diagnóstico rápido do negócio deles antes da reunião</li><li>Na reunião: apresente o diagnóstico, não seu portfólio. Mostre que você entende o negócio deles.</li><li>Valor mínimo: R$5k/mês. Justifique com ROI — se você gera R$50k em vendas, cobrar R$5k é óbvio.</li><li>Cases: use seus clientes atuais como prova social com resultados reais.</li></ul>"},
+  {id:11,phase:3,title:"Rodar primeiro drop LVII com tráfego pago dedicado",desc:"Orçamento mínimo de R$500–R$1k de tráfego. Mede CAC, ticket médio e retorno antes de escalar.",risk:"LVII",riskClass:"tag-fin",script:"<p><strong>Estrutura do primeiro drop:</strong></p><ul><li>Produto: 1 peça hero (camiseta ou moletom) em quantidade limitada (30–50 unidades)</li><li>Conteúdo: 3 fotos de produto + 1 Reels de lançamento</li><li>Campanha: Conversão para site ou Catálogo. Segmentação: interesse em streetwear, sneakers, moda</li><li>Meta: vender 20+ unidades. CAC menor que 30% do ticket.</li><li>Só escala quando o primeiro drop for lucrativo.</li></ul>"},
+  {id:12,phase:3,title:"Lançar infoproduto validado com funil completo",desc:"VSL ou página + tráfego Meta. Produto da linha Potência/Detox/Seca Tudo com audiência já mapeada.",risk:"Infoprod.",riskClass:"tag-fin",script:"<p><strong>Funil mínimo viável:</strong></p><ul><li>Topo: anúncio de awareness (problema/dor)</li><li>Meio: página de captura ou VSL curta (3–5 min)</li><li>Fundo: página de vendas + checkout Hotmart</li><li>Orçamento inicial: R$1k–R$2k para teste. Se ROAS for 2x+, escala.</li><li>Use os dados de pré-venda (fase 2) para escrever o copy da campanha.</li></ul>"},
+  {id:13,phase:3,title:"Bloquear 1 dia por semana para zero operacional",desc:"Deep work, estratégia, prospecção premium. Quem opera 100% do tempo nunca cresce.",risk:"Mental",riskClass:"tag-sys",script:"<p><strong>Como implementar:</strong></p><ul><li>Segunda-feira: sem reunião, sem WhatsApp de clientes antes das 14h</li><li>Manhã: prospecção, estratégia, criação de conteúdo</li><li>Avise os clientes: 'Segunda é meu dia de estratégia — respondo a partir de terça.'</li><li>Isso não é conforto. É o que te permite pensar no negócio, não só dentro dele.</li></ul>"},
+  {id:14,phase:3,title:"Revisão premortem de 30 dias — o que ainda está travado?",desc:"Voltar nessa lista e identificar o que não avançou. Ajustar, não culpar.",risk:"Revisão",riskClass:"tag-sys",script:"<p><strong>Protocolo de revisão mensal (30 min):</strong></p><ul><li>Pergunta 1: quais ações da lista ainda não fiz? Por quê?</li><li>Pergunta 2: o que eu estava evitando? Era real ou era medo?</li><li>Pergunta 3: o que gerou mais resultado esse mês?</li><li>Pergunta 4: o que corto ou delego para o próximo mês?</li></ul><p>Documente na aba de Notas. Decisões escritas valem mais que intenções.</p>"},
+];
+
+const MONTH_NAMES = ['Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
+const DEFAULT_TARGETS = [12000,15000,20000,28000,38000,50000];
+
+const UPSELLS = [
+  {name:"Produção de criativos",price:700,desc:"4 peças/mês (foto ou vídeo estático) para alimentar campanhas ativas"},
+  {name:"Relatório estratégico",price:400,desc:"Análise + plano de 90 dias além do relatório padrão mensal"},
+  {name:"Gestão de WhatsApp Business",price:500,desc:"Automação, templates e respostas rápidas para leads das campanhas"},
+  {name:"Consultoria mensal",price:1500,desc:"1h de estratégia/mês para o dono do negócio — posicionamento premium"},
+];
+
+// ============================================================
+// STATE — loaded from localStorage
+// ============================================================
+let clients    = load(KEYS.clients, []);
+let checked    = new Set(load(KEYS.actions, []));
+let pipeline   = load(KEYS.pipeline, {1:[],2:[],3:[]});
+let revenueData= load(KEYS.revenue, {});
+let targets    = load(KEYS.targets, [...DEFAULT_TARGETS]);
+let selectedUpsells = new Set(load(KEYS.upsells, []));
+let filter     = 'all';
+let editClientId = null;
+
+// ============================================================
+// HELPERS
+// ============================================================
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+function fmtBRL(n) { return 'R$' + Math.round(n).toLocaleString('pt-BR'); }
+
+function getMRR() {
+  return clients.filter(c => c.status === 'active').reduce((s,c) => s + (parseFloat(c.ticket)||0), 0);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const SECTIONS = ['dashboard','fases','receita','upsell','clientes','contratos','pipeline','notas'];
+const TITLES = {dashboard:'Dashboard',fases:'Fases & Ações',receita:'Receita Mensal',upsell:'Upsell Calculator',clientes:'Carteira de Clientes',contratos:'Contratos',pipeline:'Pipeline',notas:'Notas & Decisões'};
+
+function go(id) {
+  SECTIONS.forEach(s => {
+    document.getElementById('s-'+s).classList.remove('active');
+    const nav = document.querySelector('[onclick="go(\''+s+'\')"]');
+    if(nav) nav.classList.remove('active');
+  });
+  document.getElementById('s-'+id).classList.add('active');
+  const nav = document.querySelector('[onclick="go(\''+id+'\')"]');
+  if(nav) nav.classList.add('active');
+  document.getElementById('topbar-title').textContent = TITLES[id];
+  if(id==='fases') renderActions();
+  if(id==='receita') renderRevenue();
+  if(id==='upsell') renderUpsell();
+  if(id==='clientes') renderClients();
+  if(id==='contratos') renderContracts();
+  if(id==='pipeline') renderPipeline();
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// ACTIONS
+// ============================================================
+function renderActions() {
+  const c = document.getElementById('actions-container');
+  const filtered = ACTIONS.filter(a => {
+    if(filter==='ph1') return a.phase===1;
+    if(filter==='ph2') return a.phase===2;
+    if(filter==='ph3') return a.phase===3;
+    if(filter==='pending') return !checked.has(a.id);
+    return true;
+  });
+  c.innerHTML = filtered.map(a => {
+    const done = checked.has(a.id);
+    return `<div class="action-block">
+      <div class="action-row ${done?'done':''}" onclick="toggleCheck(${a.id})">
+        <div class="check-box">${done?'✓':''}</div>
+        <div class="action-content">
+          <div class="action-title">${a.title}</div>
+          <div class="action-desc">${a.desc}</div>
+          <div class="action-tags">
+            <span class="tag tag-ph${a.phase}">Fase ${a.phase}</span>
+            <span class="tag ${a.riskClass}">${a.risk}</span>
+          </div>
+        </div>
+        <span style="font-size:18px;color:var(--gray);flex-shrink:0;margin-top:2px;transition:transform .2s" id="chevron-${a.id}">›</span>
+      </div>
+      <div class="action-expand" id="exp-${a.id}">
+        <div class="expand-inner">${a.script}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCheck(id) {
+  if(checked.has(id)) checked.delete(id); else checked.add(id);
+  save(KEYS.actions, [...checked]);
+  updateProgress();
+  renderActions();
+  updateDashboard();
+}
+
+function filterActions(f, btn) {
+  filter = f;
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderActions();
+}
+
+document.addEventListener('click', function(e) {
+  const row = e.target.closest('.action-row');
+  if(!row || row.style.cursor==='default') return;
+  const chev = row.querySelector('[id^="chevron-"]');
+  if(!chev) return;
+  const cid = chev.id.replace('chevron-','');
+  const exp = document.getElementById('exp-'+cid);
+  if(!exp) return;
+  const isOpen = exp.classList.contains('open');
+  document.querySelectorAll('.action-expand.open').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('[id^="chevron-"]').forEach(el => el.style.transform='');
+  if(!isOpen) { exp.classList.add('open'); chev.style.transform='rotate(90deg)'; }
+});
+
+// ============================================================
+// PROGRESS
+// ============================================================
+function updateProgress() {
+  const total = 15;
+  const done = checked.size;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('pill-done').textContent = done;
+  document.getElementById('pill-pct').textContent = pct+'%';
+  document.getElementById('badge-acoes').textContent = total-done;
+  [1,2,3].forEach(ph => {
+    const phA = ACTIONS.filter(a=>a.phase===ph);
+    const phDone = phA.filter(a=>checked.has(a.id)).length;
+    const phPct = Math.round((phDone/phA.length)*100);
+    const bar = document.getElementById('ph'+ph+'-bar');
+    const stat = document.getElementById('ph'+ph+'-stat');
+    if(bar) bar.style.width=phPct+'%';
+    if(stat) stat.textContent=phDone+' / '+phA.length+' feitos';
+  });
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function updateDashboard() {
+  const mrr = getMRR();
+  const activeCount = clients.filter(c=>c.status==='active').length;
+  const goalNov = targets[5] || 50000;
+  const pct = goalNov > 0 ? Math.round((mrr/goalNov)*100) : 0;
+  const gap = Math.max(0, goalNov - mrr);
+
+  document.getElementById('dash-mrr').textContent = fmtBRL(mrr);
+  document.getElementById('dash-mrr-sub').textContent = activeCount + ' cliente' + (activeCount!==1?'s':'') + ' ativo' + (activeCount!==1?'s':'');
+  document.getElementById('dash-gap').textContent = gap > 0 ? 'Faltam ' + fmtBRL(gap) : 'Meta atingida!';
+  document.getElementById('dash-acoes').textContent = checked.size+'/15';
+  document.getElementById('dash-pct').textContent = pct+'%';
+  document.getElementById('dash-pct').className = 'stat-val ' + (pct >= 100 ? 'green' : pct >= 50 ? 'gold' : 'red');
+
+  // topbar MRR
+  document.getElementById('topbar-mrr').textContent = 'MRR ' + fmtBRL(mrr) + ' · Meta Nov/25: ' + fmtBRL(goalNov);
+}
+
+// ============================================================
+// REVENUE
+// ============================================================
+function renderRevenue() {
+  const g = document.getElementById('revenue-grid');
+  const mrr = getMRR();
+  g.innerHTML = MONTH_NAMES.map((name, i) => {
+    const val = revenueData[i] || '';
+    const tgt = targets[i] || DEFAULT_TARGETS[i];
+    const pct = val ? Math.min(100, Math.round((parseFloat(val)/tgt)*100)) : 0;
+    const over = parseFloat(val) >= tgt;
+    return `<div class="rev-month">
+      <div class="rev-month-label">${name} 2025</div>
+      <div class="rev-input-wrap">
+        <span>R$</span>
+        <input class="rev-input" type="number" placeholder="0" value="${val}" oninput="saveRevenue(${i},this.value)" style="width:100%;">
+      </div>
+      <div class="rev-target-row">
+        <span class="rev-target-label">Meta:</span>
+        <span class="rev-target-label">R$</span>
+        <input class="rev-target-input" type="number" value="${tgt}" oninput="saveTarget(${i},this.value)" title="Clique para editar a meta">
+      </div>
+      <div class="rev-pct" id="rev-pct-${i}">${pct > 0 ? pct+'% da meta' : '—'}</div>
+      <div class="rev-bar"><div class="rev-bar-fill ${over?'over':''}" id="rev-bar-${i}" style="width:${pct}%"></div></div>
+      ${mrr > 0 ? `<div class="rev-mrr-hint" onclick="useMRR(${i})">↑ Usar MRR atual (${fmtBRL(mrr)})</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function saveRevenue(i, v) {
+  revenueData[i] = v;
+  save(KEYS.revenue, revenueData);
+  const tgt = targets[i] || DEFAULT_TARGETS[i];
+  const pct = v ? Math.min(100, Math.round((parseFloat(v)/tgt)*100)) : 0;
+  const over = parseFloat(v) >= tgt;
+  const bar = document.getElementById('rev-bar-'+i);
+  const pctEl = document.getElementById('rev-pct-'+i);
+  if(bar) { bar.style.width=pct+'%'; bar.className='rev-bar-fill'+(over?' over':''); }
+  if(pctEl) pctEl.textContent = pct > 0 ? pct+'% da meta' : '—';
+  updateDashboard();
+}
+
+function saveTarget(i, v) {
+  targets[i] = parseFloat(v) || DEFAULT_TARGETS[i];
+  save(KEYS.targets, targets);
+  updateDashboard();
+}
+
+function useMRR(i) {
+  const mrr = getMRR();
+  const inp = document.querySelectorAll('.rev-input')[i];
+  if(inp) { inp.value = mrr; saveRevenue(i, mrr); }
+}
+
+// ============================================================
+// UPSELL
+// ============================================================
+function renderUpsell() {
+  const g = document.getElementById('upsell-grid');
+  g.innerHTML = UPSELLS.map((u,i) => `
+    <div class="upsell-card ${selectedUpsells.has(i)?'selected':''}" onclick="toggleUpsell(${i})">
+      <div class="upsell-name">${u.name}</div>
+      <div class="upsell-price">+R$${u.price.toLocaleString('pt-BR')}<span style="font-size:13px;font-weight:400;color:var(--gray)">/mês</span></div>
+      <div class="upsell-desc">${u.desc}</div>
+    </div>`).join('');
+  calcUpsell();
+}
+
+function toggleUpsell(i) {
+  if(selectedUpsells.has(i)) selectedUpsells.delete(i); else selectedUpsells.add(i);
+  save(KEYS.upsells, [...selectedUpsells]);
+  renderUpsell();
+}
+
+function calcUpsell() {
+  const n = parseInt(document.getElementById('upsell-slider').value)||1;
+  document.getElementById('upsell-clientes').textContent = n;
+  const total = [...selectedUpsells].reduce((s,i)=>s+UPSELLS[i].price,0)*n;
+  document.getElementById('upsell-total').textContent = fmtBRL(total);
+}
+
+// ============================================================
+// CLIENTS — CRUD
+// ============================================================
+function renderClients() {
+  const tbody = document.getElementById('clients-table-body');
+  const empty = document.getElementById('clients-empty');
+  const mrr = getMRR();
+
+  if(clients.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    document.querySelector('.table-wrap').style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  document.querySelector('.table-wrap').style.display = '';
+
+  const statMap = {active:'dot-active',risk:'dot-risk',churn:'dot-churn'};
+  const statLabel = {active:'Ativo',risk:'Em risco',churn:'Churnou'};
+
+  tbody.innerHTML = clients.map(c => {
+    const pctMRR = mrr > 0 && c.status === 'active' ? Math.round((c.ticket/mrr)*100) : 0;
+    const pctColor = pctMRR >= 30 ? 'var(--red)' : pctMRR >= 20 ? 'var(--amber)' : 'var(--gray2)';
+    return `<tr>
+      <td class="client-name">${esc(c.name)}</td>
+      <td>${esc(c.niche||'—')}</td>
+      <td class="price-cell">${fmtBRL(c.ticket||0)}</td>
+      <td style="color:${pctColor}">${c.status==='active' ? pctMRR+'%' : '—'}</td>
+      <td><span class="status-dot ${statMap[c.status]||'dot-active'}"></span>${statLabel[c.status]||'Ativo'}</td>
+      <td>${c.contract && c.contract.signed ? '<span style="color:var(--green)">✓ Assinado</span>' : '<span style="color:var(--red)">✗ Sem contrato</span>'}</td>
+      <td style="color:${c.risk==='Baixo'?'var(--green)':c.risk==='Médio'?'var(--amber)':'var(--red)'}">${esc(c.risk||'—')}</td>
+      <td style="white-space:nowrap;">
+        <button class="action-btn" onclick="openClientModal('${c.id}')">Editar</button>
+        <button class="action-btn del" onclick="deleteClient('${c.id}')">Excluir</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function openClientModal(id) {
+  editClientId = id || null;
+  const modal = document.getElementById('client-modal-overlay');
+  document.getElementById('modal-title').textContent = id ? 'Editar Cliente' : 'Novo Cliente';
+
+  if(id) {
+    const c = clients.find(x => x.id === id);
+    if(!c) return;
+    document.getElementById('modal-client-id').value = c.id;
+    document.getElementById('modal-name').value = c.name || '';
+    document.getElementById('modal-niche').value = c.niche || '';
+    document.getElementById('modal-ticket').value = c.ticket || '';
+    document.getElementById('modal-status').value = c.status || 'active';
+    document.getElementById('modal-risk').value = c.risk || 'Médio';
+    const signed = c.contract && c.contract.signed;
+    document.getElementById('modal-contract-signed').checked = !!signed;
+    if(signed) {
+      document.getElementById('modal-retencao').value = c.contract.retencao || '';
+      document.getElementById('modal-multa').value = c.contract.multa || '';
+      document.getElementById('modal-revisoes').value = c.contract.revisoes || '';
+      document.getElementById('modal-escopo').value = c.contract.escopo || '';
+    }
+  } else {
+    document.getElementById('modal-client-id').value = '';
+    document.getElementById('modal-name').value = '';
+    document.getElementById('modal-niche').value = '';
+    document.getElementById('modal-ticket').value = '';
+    document.getElementById('modal-status').value = 'active';
+    document.getElementById('modal-risk').value = 'Médio';
+    document.getElementById('modal-contract-signed').checked = false;
+    document.getElementById('modal-retencao').value = '';
+    document.getElementById('modal-multa').value = '';
+    document.getElementById('modal-revisoes').value = '';
+    document.getElementById('modal-escopo').value = '';
+  }
+
+  toggleContractFields();
+  modal.classList.add('open');
+  setTimeout(() => document.getElementById('modal-name').focus(), 150);
+}
+
+function closeClientModal() {
+  document.getElementById('client-modal-overlay').classList.remove('open');
+}
+
+function closeClientModalOutside(e) {
+  if(e.target === document.getElementById('client-modal-overlay')) closeClientModal();
+}
+
+function toggleContractFields() {
+  const signed = document.getElementById('modal-contract-signed').checked;
+  document.getElementById('contract-fields-modal').style.display = signed ? 'block' : 'none';
+}
+
+function saveClient() {
+  const name = document.getElementById('modal-name').value.trim();
+  if(!name) { document.getElementById('modal-name').focus(); return; }
+
+  const signed = document.getElementById('modal-contract-signed').checked;
+  const clientData = {
+    name,
+    niche: document.getElementById('modal-niche').value.trim(),
+    ticket: parseFloat(document.getElementById('modal-ticket').value) || 0,
+    status: document.getElementById('modal-status').value,
+    risk: document.getElementById('modal-risk').value,
+    contract: {
+      signed,
+      retencao: signed ? document.getElementById('modal-retencao').value.trim() : '',
+      multa: signed ? document.getElementById('modal-multa').value.trim() : '',
+      revisoes: signed ? document.getElementById('modal-revisoes').value.trim() : '',
+      escopo: signed ? document.getElementById('modal-escopo').value.trim() : '',
+    }
+  };
+
+  if(editClientId) {
+    const idx = clients.findIndex(c => c.id === editClientId);
+    if(idx !== -1) clients[idx] = { ...clients[idx], ...clientData };
+  } else {
+    clients.push({ id: genId(), ...clientData });
+  }
+
+  save(KEYS.clients, clients);
+  closeClientModal();
+  renderClients();
+  updateDashboard();
+  showToast(editClientId ? 'Cliente atualizado.' : 'Cliente adicionado.');
+}
+
+function deleteClient(id) {
+  const c = clients.find(x => x.id === id);
+  if(!c) return;
+  if(!confirm('Excluir "' + c.name + '"?')) return;
+  clients = clients.filter(x => x.id !== id);
+  save(KEYS.clients, clients);
+  renderClients();
+  updateDashboard();
+  showToast('Cliente removido.');
+}
+
+// ============================================================
+// CONTRACTS — mirror of clients
+// ============================================================
+function renderContracts() {
+  const cont = document.getElementById('contracts-container');
+  const empty = document.getElementById('contracts-empty');
+
+  if(clients.length === 0) {
+    cont.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  cont.innerHTML = clients.map(c => {
+    const signed = c.contract && c.contract.signed;
+    const hasDetails = signed && (c.contract.retencao || c.contract.multa);
+    let status, badgeClass, badgeLabel;
+    if(signed && hasDetails) { status='ok'; badgeClass='badge-ok'; badgeLabel='Contrato OK'; }
+    else if(signed) { status='warn'; badgeClass='badge-warn'; badgeLabel='Incompleto'; }
+    else { status='none'; badgeClass='badge-none'; badgeLabel='Sem contrato'; }
+
+    const ct = c.contract || {};
+    return `<div class="contract-card">
+      <div class="contract-header">
+        <span class="contract-name">${esc(c.name)}</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="contract-badge ${badgeClass}">${badgeLabel}</span>
+          <button class="action-btn" onclick="openClientModal('${c.id}')">Editar</button>
+        </div>
+      </div>
+      <div class="contract-fields">
+        <div><div class="cf-label">Retenção mínima</div><div class="cf-val ${ct.retencao?'highlight':''}">${esc(ct.retencao||'—')}</div></div>
+        <div><div class="cf-label">Multa rescisória</div><div class="cf-val">${esc(ct.multa||'—')}</div></div>
+        <div><div class="cf-label">Revisões</div><div class="cf-val">${esc(ct.revisoes||'—')}</div></div>
+        <div><div class="cf-label">Escopo</div><div class="cf-val">${esc(ct.escopo||'—')}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// PIPELINE
+// ============================================================
+function renderPipeline() {
+  [1,2,3].forEach(col => {
+    const cont = document.getElementById('pipe-col-'+col);
+    const arr = pipeline[col] || [];
+    cont.innerHTML = arr.map((p,i) => `
+      <div class="pipe-card">
+        <div class="pipe-card-name">${esc(p.name)}</div>
+        <div class="pipe-card-niche">${esc(p.niche||'—')}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pipe-card-val">${esc(p.val||'A definir')}</span>
+          ${col < 3 ? `<span style="font-size:11px;color:var(--gray);cursor:pointer;" onclick="moveProspect(${col},${i})">Avançar →</span>` : `<span style="font-size:11px;color:var(--gray);cursor:pointer;" onclick="removeProspect(${col},${i})">✕</span>`}
+        </div>
+      </div>`).join('');
+    document.getElementById('pc'+col+'-count').textContent = arr.length;
+    const stat = document.getElementById('pipe-count-'+col);
+    if(stat) stat.textContent = arr.length;
+  });
+}
+
+function addProspect(col) {
+  const inp = document.getElementById('pipe-input-'+col);
+  const val = inp.value.trim();
+  if(!val) return;
+  if(!pipeline[col]) pipeline[col] = [];
+  pipeline[col].push({name:val,niche:'',val:''});
+  inp.value = '';
+  save(KEYS.pipeline, pipeline);
+  renderPipeline();
+}
+
+function moveProspect(col, idx) {
+  if(col >= 3) return;
+  if(!pipeline[col+1]) pipeline[col+1] = [];
+  const p = pipeline[col].splice(idx,1)[0];
+  pipeline[col+1].push(p);
+  save(KEYS.pipeline, pipeline);
+  renderPipeline();
+}
+
+function removeProspect(col, idx) {
+  pipeline[col].splice(idx, 1);
+  save(KEYS.pipeline, pipeline);
+  renderPipeline();
+}
+
+// ============================================================
+// NOTES
+// ============================================================
+function initNotes() {
+  const notes = load(KEYS.notes, {});
+  ['week','next','stop'].forEach(k => {
+    const el = document.getElementById('notes-'+k);
+    if(el) {
+      el.value = notes[k] || '';
+      el.addEventListener('input', () => {
+        notes[k] = el.value;
+        save(KEYS.notes, notes);
+      });
+    }
+  });
+}
+
+// ============================================================
+// EXPORT / IMPORT
+// ============================================================
+function exportData() {
+  const data = {
+    version: 1,
+    exported: new Date().toISOString(),
+    clients,
+    actions: [...checked],
+    pipeline,
+    revenue: revenueData,
+    targets,
+    notes: load(KEYS.notes, {}),
+    upsells: [...selectedUpsells],
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'vk_plano_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Dados exportados com sucesso.');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if(!data.version) throw new Error('Formato inválido');
+      if(data.clients) { clients = data.clients; save(KEYS.clients, clients); }
+      if(data.actions) { checked = new Set(data.actions); save(KEYS.actions, [...checked]); }
+      if(data.pipeline) { pipeline = data.pipeline; save(KEYS.pipeline, pipeline); }
+      if(data.revenue) { revenueData = data.revenue; save(KEYS.revenue, revenueData); }
+      if(data.targets) { targets = data.targets; save(KEYS.targets, targets); }
+      if(data.notes) save(KEYS.notes, data.notes);
+      if(data.upsells) { selectedUpsells = new Set(data.upsells); save(KEYS.upsells, [...selectedUpsells]); }
+      updateProgress();
+      updateDashboard();
+      initNotes();
+      showToast('Dados importados com sucesso.');
+    } catch(err) {
+      alert('Erro ao importar: arquivo inválido ou corrompido.');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateProgress();
+updateDashboard();
+initNotes();
+</script>
+</body>
+</html>
